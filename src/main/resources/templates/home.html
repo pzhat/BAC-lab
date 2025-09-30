@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>BAC Lab Home</title>
+</head>
+<body>
+<h1>Welcome to the BAC Lab, <span sec:authentication="name">User</span>!</h1>
+<p>Your roles: <span sec:authentication="principal.authorities">Roles</span></p>
+
+<h3>Scenarios to Test:</h3>
+<ul>
+    <li><a th:href="@{/profile/1}">View Alice's Profile (ID 1)</a> - You should be able to see this.</li>
+</ul>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
+</body>
+</html>
